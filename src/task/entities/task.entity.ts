@@ -9,6 +9,8 @@ import {
 } from 'typeorm';
 import { User } from '../../user/entities/user.entity';
 
+import { JoinColumn } from 'typeorm';
+
 @Entity('tasks')
 export class Task {
   @PrimaryGeneratedColumn()
@@ -29,6 +31,10 @@ export class Task {
   @UpdateDateColumn()
   updated_at: Date;
 
+  @Column()
+  status: string;
+
   @ManyToOne(() => User, (user) => user.tasks, { onDelete: 'CASCADE' })
+  @JoinColumn({ name: 'id' }) // Optional: sets the exact column name
   user: User;
 }

@@ -5,11 +5,16 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { AuthModule } from './auth/auth.module';
 import { User } from './user/entities/user.entity';
 import { Task } from './task/entities/task.entity';
+import { AppService } from './app.service';
+import { UserModule } from './user/user.module';
+import { TaskModule } from './task/task.module';
 
 @Module({
   imports: [
+    UserModule,
+    TaskModule,
     ConfigModule.forRoot({
-      isGlobal: true, 
+      isGlobal: true,
     }),
     TypeOrmModule.forRootAsync({
       imports: [ConfigModule],
@@ -22,10 +27,12 @@ import { Task } from './task/entities/task.entity';
         password: configService.get<string>('DB_PASSWORD'),
         database: configService.get<string>('DB_NAME'),
         entities: [User, Task],
-        synchronize: true,
+        synchronize: false,
       }),
     }),
+    TypeOrmModule.forFeature([User, Task]),
     AuthModule,
   ],
+  providers: [AppService],
 })
 export class AppModule {}

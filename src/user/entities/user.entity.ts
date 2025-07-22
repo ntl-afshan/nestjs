@@ -7,7 +7,6 @@ import {
   OneToMany,
 } from 'typeorm';
 import { Task } from '../../task/entities/task.entity';
-
 @Entity('users')
 export class User {
   @PrimaryGeneratedColumn()
@@ -21,6 +20,9 @@ export class User {
 
   @Column()
   name: string;
+
+  @Column({ default: 'active' })
+  status: string;
 
   @CreateDateColumn()
   created_at: Date;
